@@ -1,6 +1,7 @@
 # sigforge
 
 [![CI](https://github.com/lunizura/sigforge/actions/workflows/ci.yml/badge.svg)](https://github.com/lunizura/sigforge/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-HTML5%20Inspector-38bdf8)](https://lunizura.github.io/sigforge/)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)
 ![License: MIT](https://img.shields.io/badge/license-MIT-10b981)
 ![Codegen](https://img.shields.io/badge/codegen-C%2B%2B20%20AVX2%20%7C%20Python%20%7C%20YARA%20%7C%20IDA-38bdf8)
@@ -9,6 +10,14 @@
 **Pure-stdlib x86-64 AOB signature synthesizer, multi-build differential anchor engine, 3-Gate Patch-Survival Oracle, and C++20 SIMD / `std::span` scanner compiler.**
 
 Zero third-party runtime dependencies (`dependencies = []`, Python `>=3.10`).
+
+**[Launch Live Interactive HTML5 Demo ->](https://lunizura.github.io/sigforge/)**
+
+<p align="center">
+  <a href="https://lunizura.github.io/sigforge/">
+    <img src="docs/preview.png" alt="sigforge Interactive HTML5 Inspector" width="100%">
+  </a>
+</p>
 
 ---
 
@@ -57,9 +66,11 @@ Every synthesized or imported `SigSpec` is validated by `verify_spec()` across t
 
 ## Quickstart
 
-Install in editable mode with dev tools:
+Install directly or in editable mode with dev tools:
 
 ```bash
+pip install git+https://github.com/lunizura/sigforge.git
+# Or from a local clone:
 python -m pip install -e ".[dev]"
 python examples/generate_demo_binaries.py
 ```
@@ -121,3 +132,17 @@ void scan_module(std::span<const std::uint8_t> text_section, std::uint64_t text_
     }
 }
 ```
+
+---
+
+## Part of the Binary, Reverse Engineering & 3D Toolkit
+
+| Tool | Focus | Live Demo |
+| :--- | :--- | :---: |
+| [`glbdiff`](https://github.com/lunizura/glbdiff) | Semantic diff, CI budget gate & 3D HTML5 inspector for glTF/GLB assets | [Live Demo](https://lunizura.github.io/glbdiff/) |
+| [`patchradar`](https://github.com/lunizura/patchradar) | PE32+/ELF64 semantic binary patch differ, 1-day CVE triage & SARIF gate | [Live Demo](https://lunizura.github.io/patchradar/) |
+| [`wirespec`](https://github.com/lunizura/wirespec) | PCAP/PCAPNG protocol RE -> Wireshark Lua, Kaitai `.ksy` & C++20 dissectors | [Live Demo](https://lunizura.github.io/wirespec/) |
+| [`codecforge`](https://github.com/lunizura/codecforge) | Infer unknown binary formats -> round-trip-verified Python/C++20/Kaitai codecs | [Live Demo](https://lunizura.github.io/codecforge/) |
+| [`dllshim`](https://github.com/lunizura/dllshim) | NONAME/DATA-safe x64 Windows proxy DLLs & Win64 C++20 live JSONL API tracers | [Live Demo](https://lunizura.github.io/dllshim/) |
+| [`structforge`](https://github.com/lunizura/structforge) | PE64/ELF64 RTTI & VTable harvester, heap-dump struct recovery & C++20 SDKs | [Live Demo](https://lunizura.github.io/structforge/) |
+| **`sigforge`** | Compiler-resilient x86-64 AOB signature synthesis & AVX2 C++20 scanners | [Live Demo](https://lunizura.github.io/sigforge/) |

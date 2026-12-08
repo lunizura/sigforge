@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sigforge Report — game_v1</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 28px; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #0f172a; color: #e2e8f0; line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 1.75rem; color: #f8fafc; }
+  h2 { margin: 0 0 4px 0; font-size: 1.25rem; color: #f8fafc; }
+  h3 { margin: 0 0 10px 0; font-size: 0.95rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+  .muted { color: #94a3b8; margin: 0; }
+  .small { font-size: 0.85rem; margin-top: 8px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+  .badge-pass { background: rgba(52, 211, 153, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
+  .badge-fail { background: rgba(251, 113, 133, 0.16); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.45); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .panel { background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; }
+  .score-row { display: flex; justify-content: space-between; font-size: 0.9rem; margin-top: 8px; }
+  .bar-track { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 4px 0 10px 0; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .bar-good { background: #34d399; }
+  .bar-bad { background: #fb7185; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; margin-bottom: 10px; }
+  .insn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .insn-meta { min-width: 185px; font-family: monospace; font-size: 0.84rem; color: #cbd5e1; }
+  .insn-bytes { display: flex; flex-wrap: wrap; gap: 5px; }
+  .byte-chip { display: inline-block; padding: 2px 7px; border-radius: 6px; border: 1px solid; font-family: monospace; font-size: 0.82rem; }
+  pre { margin: 0; padding: 10px; background: #020617; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; color: #e2e8f0; }
+  .fail-list { margin: 0 0 12px 0; padding-left: 18px; color: #fb7185; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>sigforge Inspection Report &mdash; game_v1</h1>
+      <p class="muted">Format: pe64 | Mean Survival Score: 98.56/100 | </p>
+    </div>
+    <div class="badges"><span class="badge badge-pass">3-Gate Oracle: PASS</span></div>
+  </header>
+  <section class="card"><div class="card-head"><div><h2>resolve_player_db</h2><p class="muted">Synthesized signature</p></div><div class="badges"><span class="badge badge-pass">Gate 1 Unique: PASS</span><span class="badge badge-pass">Gate 2 Anti-Fragile: PASS</span><span class="badge badge-pass">Gate 3 100-Trial: PASS</span></div></div><div class="grid2"><div class="panel"><h3>Survival Score Comparison</h3><div class="score-row"><span>SigForge Masked</span><strong>98.53/100</strong></div><div class="bar-track"><div class="bar-fill bar-good" style="width:98.5%"></div></div><div class="score-row"><span>Naive Raw Bytes</span><strong>23.45/100</strong></div><div class="bar-track"><div class="bar-fill bar-bad" style="width:23.4%"></div></div><p class="muted small">Reloc: 100% | Stack: 100% | Hard Stress: 100%</p></div><div class="panel"><h3>.text Match Funnel &amp; RVA Pin</h3><svg viewBox="0 0 560 160" width="100%" height="160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Match Elimination Funnel"><rect width="560" height="160" rx="8" fill="#020617" /><text x="8" y="25" fill="#cbd5e1" font-size="11" font-family="monospace">#0 mov (2 hits)</text><rect x="250" y="12" width="280" height="18" rx="4" fill="#38bdf8" /><text x="8" y="53" fill="#cbd5e1" font-size="11" font-family="monospace">#1 mov (2 hits)</text><rect x="250" y="40" width="280" height="18" rx="4" fill="#38bdf8" /><text x="8" y="81" fill="#cbd5e1" font-size="11" font-family="monospace">#2 push_pop (2 hits)</text><rect x="250" y="68" width="280" height="18" rx="4" fill="#38bdf8" /><text x="8" y="109" fill="#cbd5e1" font-size="11" font-family="monospace">#3 alu (2 hits)</text><rect x="250" y="96" width="280" height="18" rx="4" fill="#38bdf8" /><text x="8" y="137" fill="#cbd5e1" font-size="11" font-family="monospace">#4 mov (1 hit)</text><rect x="250" y="124" width="140" height="18" rx="4" fill="#34d399" /></svg><div style="margin-top:8px"><svg viewBox="0 0 560 74" width="100%" height="74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Executable Section Pin Map"><rect width="560" height="74" rx="8" fill="#020617" /><rect x="20" y="28" width="520" height="12" rx="4" fill="#1e293b" /><line x1="138" y1="10" x2="138" y2="38" stroke="#34d399" stroke-width="3" /><circle cx="138" cy="14" r="5" fill="#34d399" /><text x="146" y="18" fill="#34d399" font-size="11" font-family="monospace">v1 0x101E</text><line x1="245" y1="36" x2="245" y2="62" stroke="#fbbf24" stroke-width="3" /><circle cx="245" cy="58" r="5" fill="#fbbf24" /><text x="253" y="62" fill="#fbbf24" font-size="11" font-family="monospace">v2 0x104E</text></svg></div></div></div><div class="panel" style="margin-top:14px"><h3>Instruction-Aligned Byte-Volatility Heatmap</h3><div class="legend"><span style="color:#34d399">&#9632; Opcode / Prefix</span><span style="color:#38bdf8">&#9632; ModR/M / SIB / REX</span><span style="color:#fbbf24">&#9632; Disp8 / Disp32 / Imm</span><span style="color:#fb7185">&#9632; RIP Disp32 / Rel</span></div><div class="insn-row"><span class="insn-meta">+0 mov <small>(0x101E)</small></span><div class="insn-bytes"><span class="byte-chip" title="prefix" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">48</span><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">89</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">5C</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">24</span><span class="byte-chip" title="stack_disp8" style="border-color:#fbbf24;background:rgba(15,23,42,0.9);color:#fbbf24">?? (08)</span></div></div><div class="insn-row"><span class="insn-meta">+1 mov <small>(0x1023)</small></span><div class="insn-bytes"><span class="byte-chip" title="prefix" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">48</span><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">89</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">74</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">24</span><span class="byte-chip" title="stack_disp8" style="border-color:#fbbf24;background:rgba(15,23,42,0.9);color:#fbbf24">?? (10)</span></div></div><div class="insn-row"><span class="insn-meta">+2 push_pop <small>(0x1028)</small></span><div class="insn-bytes"><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">57</span></div></div><div class="insn-row"><span class="insn-meta">+3 alu <small>(0x1029)</small></span><div class="insn-bytes"><span class="byte-chip" title="prefix" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">48</span><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">83</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">EC</span><span class="byte-chip" title="imm" style="border-color:#fbbf24;background:rgba(15,23,42,0.9);color:#fbbf24">?? (20)</span></div></div><div class="insn-row"><span class="insn-meta">+4 mov <small>(0x102D)</small></span><div class="insn-bytes"><span class="byte-chip" title="prefix" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">48</span><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">8B</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">05</span><span class="byte-chip" title="rip_disp32" style="border-color:#fb7185;background:rgba(15,23,42,0.9);color:#fb7185">?? (F4)</span><span class="byte-chip" title="rip_disp32" style="border-color:#fb7185;background:rgba(15,23,42,0.9);color:#fb7185">?? (0F)</span><span class="byte-chip" title="rip_disp32" style="border-color:#fb7185;background:rgba(15,23,42,0.9);color:#fb7185">?? (00)</span><span class="byte-chip" title="rip_disp32" style="border-color:#fb7185;background:rgba(15,23,42,0.9);color:#fb7185">?? (00)</span></div></div></div><div class="grid2" style="margin-top:14px"><div class="panel"><h3>IDA Pattern</h3><pre>48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B 05</pre></div><div class="panel"><h3>x64dbg / Cheat Engine Pattern</h3><pre>48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? 48 8B 05</pre></div></div></section><section class="card"><div class="card-head"><div><h2>calc_ca_pa_rating</h2><p class="muted">Synthesized signature</p></div><div class="badges"><span class="badge badge-pass">Gate 1 Unique: PASS</span><span class="badge badge-pass">Gate 2 Anti-Fragile: PASS</span><span class="badge badge-pass">Gate 3 100-Trial: PASS</span></div></div><div class="grid2"><div class="panel"><h3>Survival Score Comparison</h3><div class="score-row"><span>SigForge Masked</span><strong>98.58/100</strong></div><div class="bar-track"><div class="bar-fill bar-good" style="width:98.6%"></div></div><div class="score-row"><span>Naive Raw Bytes</span><strong>23.17/100</strong></div><div class="bar-track"><div class="bar-fill bar-bad" style="width:23.2%"></div></div><p class="muted small">Reloc: 100% | Stack: 100% | Hard Stress: 100%</p></div><div class="panel"><h3>.text Match Funnel &amp; RVA Pin</h3><svg viewBox="0 0 560 132" width="100%" height="132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Match Elimination Funnel"><rect width="560" height="132" rx="8" fill="#020617" /><text x="8" y="25" fill="#cbd5e1" font-size="11" font-family="monospace">#0 alu (3 hits)</text><rect x="250" y="12" width="280" height="18" rx="4" fill="#38bdf8" /><text x="8" y="53" fill="#cbd5e1" font-size="11" font-family="monospace">#1 mov (1 hit)</text><rect x="250" y="40" width="93" height="18" rx="4" fill="#34d399" /><text x="8" y="81" fill="#cbd5e1" font-size="11" font-family="monospace">#2 ext_op (1 hit)</text><rect x="250" y="68" width="93" height="18" rx="4" fill="#34d399" /><text x="8" y="109" fill="#cbd5e1" font-size="11" font-family="monospace">#3 lea (1 hit)</text><rect x="250" y="96" width="93" height="18" rx="4" fill="#34d399" /></svg><div style="margin-top:8px"><svg viewBox="0 0 560 74" width="100%" height="74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Executable Section Pin Map"><rect width="560" height="74" rx="8" fill="#020617" /><rect x="20" y="28" width="520" height="12" rx="4" fill="#1e293b" /><line x1="358" y1="10" x2="358" y2="38" stroke="#34d399" stroke-width="3" /><circle cx="358" cy="14" r="5" fill="#34d399" /><text x="366" y="18" fill="#34d399" font-size="11" font-family="monospace">v1 0x1056</text><line x1="407" y1="36" x2="407" y2="62" stroke="#fbbf24" stroke-width="3" /><circle cx="407" cy="58" r="5" fill="#fbbf24" /><text x="415" y="62" fill="#fbbf24" font-size="11" font-family="monospace">v2 0x1086</text></svg></div></div></div><div class="panel" style="margin-top:14px"><h3>Instruction-Aligned Byte-Volatility Heatmap</h3><div class="legend"><span style="color:#34d399">&#9632; Opcode / Prefix</span><span style="color:#38bdf8">&#9632; ModR/M / SIB / REX</span><span style="color:#fbbf24">&#9632; Disp8 / Disp32 / Imm</span><span style="color:#fb7185">&#9632; RIP Disp32 / Rel</span></div><div class="insn-row"><span class="insn-meta">+0 alu <small>(0x1056)</small></span><div class="insn-bytes"><span class="byte-chip" title="prefix" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">48</span><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">83</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">EC</span><span class="byte-chip" title="imm" style="border-color:#fbbf24;background:rgba(15,23,42,0.9);color:#fbbf24">?? (28)</span></div></div><div class="insn-row"><span class="insn-meta">+1 mov <small>(0x105A)</small></span><div class="insn-bytes"><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">8B</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">44</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">24</span><span class="byte-chip" title="stack_disp8" style="border-color:#fbbf24;background:rgba(15,23,42,0.9);color:#fbbf24">?? (28)</span></div></div><div class="insn-row"><span class="insn-meta">+2 ext_op <small>(0x105E)</small></span><div class="insn-bytes"><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">0F</span><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">AF</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">C1</span></div></div><div class="insn-row"><span class="insn-meta">+3 lea <small>(0x1061)</small></span><div class="insn-bytes"><span class="byte-chip" title="prefix" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">48</span><span class="byte-chip" title="opcode" style="border-color:#34d399;background:rgba(30,41,59,0.95);color:#34d399">8D</span><span class="byte-chip" title="modrm_sib" style="border-color:#38bdf8;background:rgba(30,41,59,0.95);color:#38bdf8">15</span><span class="byte-chip" title="rip_disp32" style="border-color:#fb7185;background:rgba(15,23,42,0.9);color:#fb7185">?? (A9)</span><span class="byte-chip" title="rip_disp32" style="border-color:#fb7185;background:rgba(15,23,42,0.9);color:#fb7185">?? (0F)</span><span class="byte-chip" title="rip_disp32" style="border-color:#fb7185;background:rgba(15,23,42,0.9);color:#fb7185">?? (00)</span><span class="byte-chip" title="rip_disp32" style="border-color:#fb7185;background:rgba(15,23,42,0.9);color:#fb7185">?? (00)</span></div></div></div><div class="grid2" style="margin-top:14px"><div class="panel"><h3>IDA Pattern</h3><pre>48 83 EC ? 8B 44 24 ? 0F AF C1 48 8D 15</pre></div><div class="panel"><h3>x64dbg / Cheat Engine Pattern</h3><pre>48 83 EC ?? 8B 44 24 ?? 0F AF C1 48 8D 15</pre></div></div></section>
+  <section class="card">
+    <h3>Generated C++20 SIMD / std::span Header Preview</h3>
+    <pre>// Auto-generated by sigforge. Do not edit manually.
+#pragma once
+
+#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;bit&gt;
+#include &lt;cstddef&gt;
+#include &lt;cstdint&gt;
+#include &lt;optional&gt;
+#include &lt;span&gt;
+#include &lt;type_traits&gt;
+#include &lt;vector&gt;
+
+#if defined(__AVX2__)
+#include &lt;immintrin.h&gt;
+#elif defined(__SSE2__) || defined(_M_X64) || (defined(_M_IX86_FP) &amp;&amp; _M_IX86_FP &gt;= 2)
+#include &lt;emmintrin.h&gt;
+#endif
+
+namespace sigforge_gen {
+
+#ifndef SIGFORGE_GEN_RUNTIME_HELPERS
+#define SIGFORGE_GEN_RUNTIME_HELPERS
+
+template &lt;std::size_t N&gt;
+struct CompiledPattern {
+    std::array&lt;std::uint8_t, N&gt; bytes{};
+    std::array&lt;std::uint8_t, N&gt; mask{};
+    std::size_t last_locked_idx{0};
+    std::size_t min_buf_len{N};
+};
+
+[[nodiscard]] inline std::span&lt;const std::uint8_t&gt; as_u8_span(
+    std::span&lt;const std::byte&gt; _sf_bytes) noexcept {
+    return {reinterpret_cast&lt;const std::uint8_t*&gt;(_sf_bytes.data()), _sf_bytes.size()};
+}
+
+template &lt;std::size_t N&gt;
+[[nodiscard]] constexpr std::optional&lt;std::size_t&gt; scan_first(
+    std::span&lt;const std::uint8_t&gt; _sf_buf,
+    const CompiledPattern&lt;N&gt;&amp; _sf_pat) noexcept {
+    static_assert(N &gt; 0, &quot;Pattern must be non-empty&quot;);
+    const std::size_t _sf_req = (_sf_pat.min_buf_len &gt; N) ? _sf_pat.min_buf_len : N;
+    if (_sf_buf.size() &lt; _sf_req) {
+        return std::nullopt;
+    }
+    const std::size_t _sf_limit = _sf_buf.size() - _sf_req;
+    const std::uint8_t _sf_first = _sf_pat.bytes[0];
+    const std::size_t _sf_last_idx = _sf_pat.last_locked_idx;
+    const std::uint8_t _sf_last = _sf_pat.bytes[_sf_last_idx];
+    std::size_t _sf_pos = 0;
+
+    if (!std::is_constant_evaluated()) {
+#if defined(__AVX2__)
+        constexpr std::size_t _sf_vec_width = 32u;
+        const std::size_t _sf_vec_span =
+            (_sf_req &gt; (_sf_last_idx + _sf_vec_width)) ? _sf_req : (_sf_last_idx + _sf_vec_width);
+        if (_sf_buf.size() &gt;= _sf_vec_span) {
+            const std::size_t _sf_vec_limit = _sf_buf.size() - _sf_vec_span;
+            const __m256i _sf_vfirst = _mm256_set1_epi8(static_cast&lt;char&gt;(_sf_first));
+            const __m256i _sf_vlast = _mm256_set1_epi8(static_cast&lt;char&gt;(_sf_last));
+            while (_sf_pos &lt;= _sf_vec_limit) {
+                const __m256i _sf_blk0 = _mm256_loadu_si256(
+                    reinterpret_cast&lt;const __m256i*&gt;(_sf_buf.data() + _sf_pos));
+                const __m256i _sf_blk1 = _mm256_loadu_si256(
+                    reinterpret_cast&lt;const __m256i*&gt;(_sf_buf.data() + _sf_pos + _sf_last_idx));
+                const __m256i _sf_eq0 = _mm256_cmpeq_epi8(_sf_blk0, _sf_vfirst);
+                const __m256i _sf_eq1 = _mm256_cmpeq_epi8(_sf_blk1, _sf_vlast);
+                std::uint32_t _sf_bits = static_cast&lt;std::uint32_t&gt;(
+                    _mm256_movemask_epi8(_mm256_and_si256(_sf_eq0, _sf_eq1)));
+                while (_sf_bits != 0u) {
+                    const unsigned _sf_bit = static_cast&lt;unsigned&gt;(std::countr_zero(_sf_bits));
+                    const std::size_t _sf_cand = _sf_pos + static_cast&lt;std::size_t&gt;(_sf_bit);
+                    if (_sf_cand &lt;= _sf_limit) {
+                        bool _sf_ok = true;
+                        for (std::size_t _sf_i = 1; _sf_i &lt; N; ++_sf_i) {
+                            if (_sf_pat.mask[_sf_i] != 0u &amp;&amp;
+                                _sf_buf[_sf_cand + _sf_i] != _sf_pat.bytes[_sf_i]) {
+                                _sf_ok = false;
+                                break;
+                            }
+                        }
+                        if (_sf_ok) {
+                            return _sf_cand;
+                        }
+                    }
+                    _sf_bits &amp;= (_sf_bits - 1u);
+                }
+                _sf_pos += _sf_vec_width;
+            }
+        }
+#elif defined(__SSE2__) || defined(_M_X64) || (defined(_M_IX86_FP) &amp;&amp; _M_IX86_FP &gt;= 2)
+        constexpr std::size_t _sf_vec_width = 16u;
+        const std::size_t _sf_vec_span =
+            (_sf_req &gt; (_sf_last_idx + _sf_vec_width)) ? _sf_req : (_sf_last_idx + _sf_vec_width);
+        if (_sf_buf.size() &gt;= _sf_vec_span) {
+            const std::size_t _sf_vec_limit = _sf_buf.size() - _sf_vec_span;
+            const __m128i _sf_vfirst = _mm_set1_epi8(static_cast&lt;char&gt;(_sf_first));
+            const __m128i _sf_vlast = _mm_set1_epi8(static_cast&lt;char&gt;(_sf_last));
+            while (_sf_pos &lt;= _sf_vec_limit) {
+                const __m128i _sf_blk0 = _mm_loadu_si128(
+                    reinterpret_cast&lt;const __m128i*&gt;(_sf_buf.data() + _sf_pos));
+                const __m128i _sf_blk1 = _mm_loadu_si128(
+                    reinterpret_cast&lt;const __m128i*&gt;(_sf_buf.data() + _sf_pos + _sf_last_idx));
+                const __m128i _sf_eq0 = _mm_cmpeq_epi8(_sf_blk0, _sf_vfirst);
+                const __m128i _sf_eq1 = _mm_cmpeq_epi8(_sf_blk1, _sf_vlast);
+                std::uint32_t _sf_bits = static_cast&lt;std::uint32_t&gt;(
+                    _mm_movemask_epi8(_mm_and_si128(_sf_eq0, _sf_eq1)));
+                while (_sf_bits != 0u) {
+                    const unsigned _sf_bit = static_cast&lt;unsigned&gt;(std::countr_zero(_sf_bits));
+                    const std::size_t _sf_cand = _sf_pos + static_cast&lt;std::size_t&gt;(_sf_bit);
+                    if (_sf_cand &lt;= _sf_limit) {
+                        bool _sf_ok = true;
+                        for (std::size_t _sf_i = 1; _sf_i &lt; N; ++_sf_i) {
+                            if (_sf_pat.mask[_sf_i] != 0u &amp;&amp;
+                                _sf_buf[_sf_cand + _sf_i] != _sf_pat.bytes[_sf_i]) {
+                                _sf_ok = false;
+                                break;
+                            }
+                        }
+                        if (_sf_ok) {
+                            return _sf_cand;
+                        }
+                    }
+                    _sf_bits &amp;= (_sf_bits - 1u);
+                }
+                _sf_pos += _sf_vec_width;
+            }
+        }
+#endif
+    }
+
+    for (; _sf_pos &lt;= _sf_limit; ++_sf_pos) {
+        if (_sf_buf[_sf_pos] == _sf_first &amp;&amp; _sf_buf[_sf_pos + _sf_last_idx] == _sf_last) {
+            bool _sf_ok = true;
+            for (std::size_t _sf_i = 1; _sf_i &lt; N; ++_sf_i) {
+                if (_sf_pat.mask[_sf_i] != 0u &amp;&amp;
+                    _sf_buf[_sf_pos + _sf_i] != _sf_pat.bytes[_sf_i]) {
+                    _sf_ok = false;
+                    break;
+                }
+            }
+            if (_sf_ok) {
+                return _sf_pos;
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+template &lt;std::size_t N&gt;
+[[nodiscard]] inline std::vector&lt;std::size_t&gt; scan_all(
+    std::span&lt;const std::uint8_t&gt; _sf_buf,
+    const CompiledPattern&lt;N&gt;&amp; _sf_pat,
+    std::size_t _sf_max_hits = 0) {
+    std::vector&lt;std::size_t&gt; _sf_hits;
+    std::size_t _sf_offset = 0;
+    while (_sf_offset &lt; _sf_buf.size()) {
+        const auto _sf_rel = scan_first(_sf_buf.subspan(_sf_offset), _sf_pat);
+        if (!_sf_rel.has_value()) {
+            break;
+        }
+        const std::size_t _sf_abs = _sf_offset + *_sf_rel;
+        _sf_hits.push_back(_sf_abs);
+        if (_sf_max_hits &gt; 0 &amp;&amp; _sf_hits.size() &gt;= _sf_max_hits) {
+            break;
+        }
+        _sf_offset = _sf_abs + 1;
+    }
+    return _sf_hits;
+}
+
+#endif  // SIGFORGE_GEN_RUNTIME_HELPERS
+
+inline constexpr CompiledPattern&lt;18&gt; PAT_resolve_player_db {
+    {0x48u, 0x89u, 0x5Cu, 0x24u, 0x00u, 0x48u, 0x89u, 0x74u, 0x24u, 0x00u, 0x57u, 0x48u, 0x83u, 0xECu, 0x00u, 0x48u, 0x8Bu, 0x05u},
+    {0xFFu, 0xFFu, 0xFFu, 0xFFu, 0x00u, 0xFFu, 0xFFu, 0xFFu, 0xFFu, 0x00u, 0xFFu, 0xFFu, 0xFFu, 0xFFu, 0x00u, 0xFFu, 0xFFu, 0xFFu},
+    17u,
+    22u
+};
+
+[[nodiscard]] constexpr std::optional&lt;std::size_t&gt; find_resolve_player_db(
+    std::span&lt;const std::uint8_t&gt; _sf_buf) noexcept {
+    return scan_first(_sf_buf, PAT_resolve_player_db);
+}
+
+[[nodiscard]] inline std::optional&lt;std::size_t&gt; find_resolve_player_db(
+    std::span&lt;const std::byte&gt; _sf_buf) noexcept {
+    return scan_first(as_u8_span(_sf_buf), PAT_resolve_player_db);
+}
+
+[[nodiscard]] inline std::vector&lt;std::size_t&gt; find_all_resolve_player_db(
+    std::span&lt;const std::uint8_t&gt; _sf_buf,
+    std::size_t _sf_max_hits = 0) {
+    return scan_all(_sf_buf, PAT_resolve_player_db, _sf_max_hits);
+}
+
+[[nodiscard]] inline std::vector&lt;std::size_t&gt; find_all_resolve_player_db(
+    std::span&lt;const std::byte&gt; _sf_buf,
+    std::size_t _sf_max_hits = 0) {
+    return scan_all(as_u8_span(_sf_buf), PAT_resolve_player_db, _sf_max_hits);
+}
+
+[[nodiscard]] constexpr std::optional&lt;std::uint64_t&gt; resolve_resolve_player_db_rip_target(
+    std::span&lt;const std::uint8_t&gt; _sf_buf,
+    std::uint64_t _sf_base_rva = 0) noexcept {
+    const auto _sf_hit = find_resolve_player_db(_sf_buf);
+    if (!_sf_hit.has_value()) {
+        return std::nullopt;
+    }
+    const std::size_t _sf_pos = *_sf_hit;
+    if (_sf_pos + 22u &gt; _sf_buf.size()) {
+        return std::nullopt;
+    }
+    const std::size_t _sf_d = _sf_pos + 18u;
+    const std::uint32_t _sf_raw =
+        static_cast&lt;std::uint32_t&gt;(_sf_buf[_sf_d]) |
+        (static_cast&lt;std::uint32_t&gt;(_sf_buf[_sf_d + 1u]) &lt;&lt; 8u) |
+        (static_cast&lt;std::uint32_t&gt;(_sf_buf[_sf_d + 2u]) &lt;&lt; 16u) |
+        (static_cast&lt;std::uint32_t&gt;(_sf_buf[_sf_d + 3u]) &lt;&lt; 24u);
+    const std::int32_t _sf_disp = static_cast&lt;std::int32_t&gt;(_sf_raw);
+    const std::uint64_t _sf_ext =
+        static_cast&lt;std::uint64_t&gt;(static_cast&lt;std::int64_t&gt;(_sf_disp));
+    return _sf_base_rva + static_cast&lt;std::uint64_t&gt;(_sf_pos) +
+           static_cast&lt;std::uint64_t&gt;(22u) + _sf_ext;
+}
+
+[[nodiscard]] inline std::optional&lt;std::uint64_t&gt; resolve_resolve_player_db_rip_target(
+    std::span&lt;const std::byte&gt; _sf_buf,
+    std::uint64_t _sf_base_rva = 0) noexcept {
+    return resolve_resolve_player_db_rip_target(as_u8_span(_sf_buf), _sf_base_rva);
+}
+
+inline constexpr CompiledPattern&lt;14&gt; PAT_calc_ca_pa_rating {
+    {0x48u, 0x83u, 0xECu, 0x00u, 0x8Bu, 0x44u, 0x24u, 0x00u, 0x0Fu, 0xAFu, 0xC1u, 0x48u, 0x8Du, 0x15u},
+    {0xFFu, 0xFFu, 0xFFu, 0x00u, 0xFFu, 0xFFu, 0xFFu, 0x00u, 0xFFu, 0xFFu, 0xFFu, 0xFFu, 0xFFu, 0xFFu},
+    13u,
+    18u
+};
+
+[[nodiscard]] constexpr std::optional&lt;std::size_t&gt; find_calc_ca_pa_rating(
+    std::span&lt;const std::uint8_t&gt; _sf_buf) noexcept {
+    return scan_first(_sf_buf, PAT_calc_ca_pa_rating);
+}
+
+[[nodiscard]] inline std::optional&lt;std::size_t&gt; find_calc_ca_pa_rating(
+    std::span&lt;const std::byte&gt; _sf_buf) noexcept {
+    return scan_first(as_u8_span(_sf_buf), PAT_calc_ca_pa_rating);
+}
+
+[[nodiscard]] inline std::vector&lt;std::size_t&gt; find_all_calc_ca_pa_rating(
+    std::span&lt;const std::uint8_t&gt; _sf_buf,
+    std::size_t _sf_max_hits = 0) {
+    return scan_all(_sf_buf, PAT_calc_ca_pa_rating, _sf_max_hits);
+}
+
+[[nodiscard]] inline std::vector&lt;std::size_t&gt; find_all_calc_ca_pa_rating(
+    std::span&lt;const std::byte&gt; _sf_buf,
+    std::size_t _sf_max_hits = 0) {
+    return scan_all(as_u8_span(_sf_buf), PAT_calc_ca_pa_rating, _sf_max_hits);
+}
+
+[[nodiscard]] constexpr std::optional&lt;std::uint64_t&gt; resolve_calc_ca_pa_rating_rip_target(
+    std::span&lt;const std::uint8_t&gt; _sf_buf,
+    std::uint64_t _sf_base_rva = 0) noexcept {
+    const auto _sf_hit = find_calc_ca_pa_rating(_sf_buf);
+    if (!_sf_hit.has_value()) {
+        return std::nullopt;
+    }
+    const std::size_t _sf_pos = *_sf_hit;
+    if (_sf_pos + 18u &gt; _sf_buf.size()) {
+        return std::nullopt;
+    }
+    const std::size_t _sf_d = _sf_pos + 14u;
+    const std::uint32_t _sf_raw =
+        static_cast&lt;std::uint32_t&gt;(_sf_buf[_sf_d]) |
+        (static_cast&lt;std::uint32_t&gt;(_sf_buf[_sf_d + 1u]) &lt;&lt; 8u) |
+        (static_cast&lt;std::uint32_t&gt;(_sf_buf[_sf_d + 2u]) &lt;&lt; 16u) |
+        (static_cast&lt;std::uint32_t&gt;(_sf_buf[_sf_d + 3u]) &lt;&lt; 24u);
+    const std::int32_t _sf_disp = static_cast&lt;std::int32_t&gt;(_sf_raw);
+    const std::uint64_t _sf_ext =
+        static_cast&lt;std::uint64_t&gt;(static_cast&lt;std::int64_t&gt;(_sf_disp));
+    return _sf_base_rva + static_cast&lt;std::uint64_t&gt;(_sf_pos) +
+           static_cast&lt;std::uint64_t&gt;(18u) + _sf_ext;
+}
+
+[[nodiscard]] inline std::optional&lt;std::uint64_t&gt; resolve_calc_ca_pa_rating_rip_target(
+    std::span&lt;const std::byte&gt; _sf_buf,
+    std::uint64_t _sf_base_rva = 0) noexcept {
+    return resolve_calc_ca_pa_rating_rip_target(as_u8_span(_sf_buf), _sf_base_rva);
+}
+
+}  // namespace sigforge_gen
+</pre>
+  </section>
+</div>
+</body>
+</html>
